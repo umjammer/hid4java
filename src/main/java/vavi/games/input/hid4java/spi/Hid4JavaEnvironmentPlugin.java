@@ -41,6 +41,8 @@ import static java.lang.System.getLogger;
  * <li>{@code vavi.games.input.hid4java.darwinOpenDevicesNonExclusive} ... {@code false}</li>
  * <li>{@code vavi.games.input.hid4java.usages} ... comma separated "usagePage:usage" pairs of devices
  *     to be controllers, default {@code 0x01:0x05} (game pad). e.g. {@code 0x01:0x05,0x01:0x06} adds keyboards</li>
+ * <li>{@code vavi.games.input.hid4java.scanInterval} ... interval in milliseconds of scans for attached/detached devices,
+ *     default {@code 500}. each scan enumerates all hid devices, so a larger value reduces cpu usage</li>
  *
  * @author <a href="mailto:vavivavi@yahoo.co.jp">Naohide Sano</a> (nsano)
  * @version 0.00 230927 nsano initial version <br>
@@ -58,6 +60,7 @@ public final class Hid4JavaEnvironmentPlugin extends ControllerListenerSupport i
         // Use the v0.7.0 manual start feature to get immediate attach events
         hidSpecification.setAutoStart(false);
         hidSpecification.setAutoShutdown(false);
+        hidSpecification.setScanInterval(Integer.getInteger("vavi.games.input.hid4java.scanInterval", hidSpecification.getScanInterval()));
         hidSpecification.darwinOpenDevicesNonExclusive = Boolean.getBoolean("vavi.games.input.hid4java.darwinOpenDevicesNonExclusive");
 
         // Get HID services using custom specification

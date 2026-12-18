@@ -237,19 +237,8 @@ logger.log(Level.TRACE, "stop: start stopping...");
 
         List<HidDevice> attachedHidDeviceList = getHidDevices();
 
-        for (HidDevice attachedDevice : attachedHidDeviceList) {
-
-            if (!this.attachedDevices.containsKey(attachedDevice.getId())) {
-
-logger.log(Level.TRACE, "device: " + attachedDevice.getProductId() + "," + attachedDevice);
-                // Device has become attached so add it but do not create
-                attachedDevices.put(attachedDevice.getId(), attachedDevice);
-
-                // Fire the event on a separate thread
-                listeners.fireHidDeviceAttached(attachedDevice);
-            }
-        }
-
+        // detached devices first, a device reconnected between scans has a new id,
+        // so listeners must get "detached" (old id) before "attached" (new id)
         for (Map.Entry<String, HidDevice> entry : attachedDevices.entrySet()) {
 
             String deviceId = entry.getKey();
@@ -268,6 +257,19 @@ logger.log(Level.TRACE, "device: " + attachedDevice.getProductId() + "," + attac
         if (!removeList.isEmpty()) {
             // Update the attached devices map
             removeList.forEach(this.attachedDevices.keySet()::remove);
+        }
+
+        for (HidDevice attachedDevice : attachedHidDeviceList) {
+
+            if (!this.attachedDevices.containsKey(attachedDevice.getId())) {
+
+logger.log(Level.TRACE, "device: " + attachedDevice.getProductId() + "," + attachedDevice);
+                // Device has become attached so add it but do not create
+                attachedDevices.put(attachedDevice.getId(), attachedDevice);
+
+                // Fire the event on a separate thread
+                listeners.fireHidDeviceAttached(attachedDevice);
+            }
         }
     }
 

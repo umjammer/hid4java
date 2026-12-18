@@ -25,6 +25,7 @@
 
 - `vavi.games.input.hid4java.darwinOpenDevicesNonExclusive` ... macos only, default `false`. even if `false`, devices which macos refuses seizing by a non-root process (e.g. keyboards) are opened non-exclusively
 - `vavi.games.input.hid4java.usages` ... comma separated `usagePage:usage` pairs of devices to be controllers, default `0x01:0x05` (game pad). e.g. `0x01:0x05,0x01:0x06` adds keyboards
+- `vavi.games.input.hid4java.scanInterval` ... interval in milliseconds of scans for attached/detached devices, default `500`. a larger value reduces cpu usage, but (dis)connections are noticed later
 
 ## References
 
